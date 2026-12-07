@@ -3,7 +3,7 @@
  * No YAML parser, color library, third-party settings framework, stylesheet
  * scanner, or runtime dependency on another community plugin.
  */
-const { Plugin, PluginSettingTab, Setting, Notice, Modal } = require("obsidian");
+const { Plugin, PluginSettingTab, Setting, Notice, Modal, requestUrl } = require("obsidian");
 const FIXED_CLASSES = ["ctp-rosepine-light", "ctp-frappe", "anp-theme-ext-light", "anp-theme-ext-dark", "css-settings-manager"];
 const LEGACY_ID = "obsidian-style-settings";
 const BUNDLED_SNIPPETS = ["code-block", "dataview", "fonts", "presentation", "table", "theme"];
@@ -36,6 +36,16 @@ const FONT_PRESETS = [
   ["system-ui, sans-serif","System UI"], ['"D2Coding", monospace',"D2Coding"],
   ['"RIDIBatang-subset", serif',"RIDIBatang"], ['"Hiragino Sans", sans-serif',"Hiragino Sans"],
   ['"Noto Sans JP", sans-serif',"Noto Sans JP"], ['"Menlo", monospace',"Menlo"],
+];
+// Optional persistent font downloads are device-local. CSS web fonts still load on demand.
+const LATIN_RANGE = "U+0020-007E, U+2000-206F, U+2070-218F, U+2190-24FF, U+25A0-25FF, U+2700-27BF, U+2900-297F, U+2B00-2BFF";
+const KOREAN_RANGE = "U+AC00-D7A3, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF";
+const JAPANESE_RANGE = "U+3000-303F, U+3040-309F, U+30A0-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF";
+const FONT_DOWNLOADS = [
+  {name:"RIDIBatang (Korean)",files:[{file:"ridi.woff2",url:"https://cdn.jsdelivr.net/gh/TetraTheta/RIDIBatang-subset/dist/webfont/RIDIBatang-subset.woff2",faces:[["RIDIBatang-subset","400",KOREAN_RANGE],["H1-KO","800",KOREAN_RANGE]]}]},
+  {name:"D2Coding (Latin)",files:[{file:"d2.woff2",url:"https://cdn.jsdelivr.net/gh/wan2land/d2coding/fonts/d2coding-ligature-full.woff2",faces:[["D2Coding","400",LATIN_RANGE]]},{file:"d2-bold.woff2",url:"https://cdn.jsdelivr.net/gh/wan2land/d2coding/fonts/d2coding-ligature-bold-full.woff2",faces:[["D2Coding","700",LATIN_RANGE]]}]},
+  {name:"Bebas Neue (heading)",files:[{file:"bebas.woff2",url:"https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5.2.5/files/bebas-neue-latin-400-normal.woff2",faces:[["H1-EN","400 900","U+0020-007E"]]}]},
+  {name:"Rampart One (heading)",files:[{file:"rampart.woff2",url:"https://cdn.jsdelivr.net/npm/@fontsource/rampart-one@5.2.5/files/rampart-one-japanese-400-normal.woff2",faces:[["H1-JA","400 900",JAPANESE_RANGE]]}]}
 ];
 const safeClass = c => typeof c==="string" && /^[a-zA-Z0-9_-]+$/.test(c) && c!=="none";
 const safeText = v => String(v??"").replace(/[;{}<>\r\n]/g,"").trim();
@@ -198,7 +208,7 @@ function variableStyles(data) {
     if(["variable-number","variable-number-slider"].includes(f.type)) {
       const value=Number(raw); if(Number.isFinite(value)) write(id,String(value)+(f.format||""));
     }else if(["variable-text","variable-select"].includes(f.type)){
-      const value=safeText(raw); if(value)write(id,f.quotes?"'"+value+"'":value);
+      const value=safeText(raw); if(value)write(id,f.quotes&&!FONT_IDS.has(id)?"'"+value+"'":value);
     }else if(["variable-color","variable-themed-color"].includes(f.type)){
       if(f.type==="variable-themed-color"&&!mode)continue;
       const c=parseColor(raw);if(!c)continue;
@@ -275,6 +285,17 @@ class CustomThemeTab extends PluginSettingTab {
     for(const f of themes.settings)this.renderField(root,themes.id,f);
     const fonts=this.details(root,"Fonts","Current font stacks are the defaults. Set an individual font or a custom fallback list.");
     fonts.open=true;
+    const downloads=this.details(fonts,"Optional font downloads","Web fonts load from jsDelivr as needed, just like the original theme CSS. Download individual fonts to use offline; files remain on this device.");
+    for(const pack of FONT_DOWNLOADS){
+      const row=new Setting(downloads).setName(pack.name).setDesc("Checking local cache…");
+      this.plugin.fontPackCached(pack).then(cached=>row.setDesc(cached?"Downloaded on this device":"Not downloaded")).catch(()=>row.setDesc("Cache unavailable"));
+      row.addButton(b=>b.setButtonText("Download").onClick(async()=>{
+        b.setDisabled(true);row.setDesc("Downloading…");
+        try{await this.plugin.downloadFontPack(pack);row.setDesc("Downloaded on this device");new Notice(pack.name+" ready.");}
+        catch(e){row.setDesc("Download failed; system fallback remains available.");new Notice("Font download failed: "+e.message);}
+        finally{b.setDisabled(false);}
+      }));
+    }
     const fontList=[];
     for(const group of CT_SCHEMAS)for(const f of group.settings)if(FONT_IDS.has(f.id))fontList.push({section:group.id,field:f});
     const order=["vault-text-font","ct-interface-font","vault-code-font","vault-heading-font","anp-editor-font-rv","anp-editor-font-lp","anp-editor-font-source",...Array.from({length:6},(_,i)=>"ct-h"+(i+1)+"-font")];
@@ -307,10 +328,11 @@ class CustomThemeTab extends PluginSettingTab {
         levels[levels.length-1].children.push(n);levels.push(n);
       }else levels[levels.length-1].children.push({field:f});
     }
+    const hasFields=node=>!!node.field||node.children.some(hasFields);
     const render=(el,node)=>{
       for(const child of node.children){
         if(child.field)this.renderField(el,group.id,child.field);
-        else{const d=this.details(el,child.title,child.description);this.lazy(d,()=>render(d,child));}
+        else if(hasFields(child)){const d=this.details(el,child.title,child.description);this.lazy(d,()=>render(d,child));}
       }
     };
     render(root,tree);
@@ -469,9 +491,48 @@ class ThemeColorModal extends Modal{
 }
 
 class CustomTheme extends Plugin {
+  get fontDir(){return (this.manifest.dir||this.app.vault.configDir+"/plugins/"+this.manifest.id)+"/fonts";}
+  async fontPackCached(pack){
+    const adapter=this.app.vault?.adapter;
+    return !!adapter && (await Promise.all(pack.files.map(f=>adapter.exists(this.fontDir+"/"+f.file)))).every(Boolean);
+  }
+  async registerFontFile(file,bytes){
+    if(!this.fontActive||this.fontFiles.has(file.file))return;
+    const faces=await Promise.all(file.faces.map(([family,weight,unicodeRange])=>new FontFace(family,bytes,{weight,unicodeRange,display:"swap"}).load()));
+    if(!this.fontActive||this.fontFiles.has(file.file))return;
+    this.fontFiles.set(file.file,faces);
+    for(const face of faces)document.fonts.add(face);
+  }
+  async loadCachedFonts(){
+    const adapter=this.app.vault?.adapter;
+    if(!adapter||typeof FontFace==="undefined"||!document.fonts)return;
+    for(const pack of FONT_DOWNLOADS)for(const file of pack.files){
+      try{const path=this.fontDir+"/"+file.file;if(await adapter.exists(path))await this.registerFontFile(file,await adapter.readBinary(path));}
+      catch(e){console.warn("Custom Theme font cache",file.file,e);}
+    }
+    if(this.fontActive&&this.fontFiles.size)this.app.workspace.trigger("css-change",{source:"custom-theme-fonts"});
+  }
+  async downloadFontPack(pack){
+    const adapter=this.app.vault.adapter;
+    if(!await adapter.exists(this.fontDir))await adapter.mkdir(this.fontDir);
+    for(const file of pack.files){
+      const path=this.fontDir+"/"+file.file;
+      let bytes;
+      if(await adapter.exists(path))bytes=await adapter.readBinary(path);
+      else{
+        const result=await requestUrl({url:file.url});
+        bytes=result.arrayBuffer;
+        if(result.status!==200||bytes.byteLength<4||bytes.byteLength>10000000||new DataView(bytes).getUint32(0)!==0x774f4632)throw Error("Invalid WOFF2 font response");
+        await this.registerFontFile(file,bytes);
+        await adapter.writeBinary(path,bytes);
+      }
+      await this.registerFontFile(file,bytes);
+    }
+    this.app.workspace.trigger("css-change",{source:"custom-theme-fonts"});
+  }
   async onload(){
     const css=this.app.customCss,plugins=this.app.plugins;
-    this.settingsList=CT_SCHEMAS;this.errorList=[];
+    this.settingsList=CT_SCHEMAS;this.errorList=[];this.fontActive=true;this.fontFiles=new Map();
     try{
       // Never change another theme, snippet, or plugin's enabled state.
       // The user decides whether to use the Default appearance and turn off
@@ -480,11 +541,12 @@ class CustomTheme extends Plugin {
         new Notice("Custom Theme works best with the Default appearance and overlapping theme snippets disabled. Your settings were not changed.",8000);
       }
       const style=document.createElement("style");style.id="custom-theme-bundled-css";style.textContent=CT_BUNDLED_CSS;
-      if(css?.styleEl?.parentNode)css.styleEl.parentNode.insertBefore(style,css.styleEl.nextSibling);
-      else document.head.appendChild(style);
+      // Match the old CSS snippet cascade: theme typography follows the core styles.
+      document.head.appendChild(style);
       this.customThemeStyle=style;
       this.settingsManager=new ThemeSettingsManager(this,await this.loadData());
       this.settingsManager.apply();
+      void this.loadCachedFonts();
       this.addSettingTab(new CustomThemeTab(this.app,this));
       this.addCommand({id:"open-settings",name:"Open Custom Theme settings",callback:()=>{this.app.setting.open();this.app.setting.openTabById(this.manifest.id);}});
       this.app.workspace.trigger("css-change",{source:"custom-theme"});
@@ -493,6 +555,6 @@ class CustomTheme extends Plugin {
       new Notice("Custom Theme could not start.");throw error;
     }
   }
-  onunload(){this.settingsManager?.cleanup();this.customThemeStyle?.remove();this.app.workspace.trigger("css-change",{source:"custom-theme"});}
+  onunload(){this.fontActive=false;for(const faces of this.fontFiles?.values()||[])for(const face of faces)document.fonts.delete(face);this.fontFiles?.clear();this.settingsManager?.cleanup();this.customThemeStyle?.remove();this.app.workspace.trigger("css-change",{source:"custom-theme"});}
 }
 module.exports=CustomTheme;

@@ -65,6 +65,17 @@ const CustomTheme=ctx.module.exports;
  assert.deepEqual([...css.enabledSnippets],["theme","fonts","code-block","dataview","presentation","table","unrelated"]);
  assert.equal(plugin.settingsList.length,3);
  const [themes]=plugin.settingsList,manager=plugin.settingsManager;
+ // BNW light/dark point colors are independent and off by default.
+ for(const mode of ["light","dark"])assert.equal(body.classList.contains("ct-bnw-"+mode+"-points"),false);
+ manager.setSetting(themes.id,"ct-bnw-light-points",true);
+ assert.equal(body.classList.contains("ct-bnw-light-points"),true);
+ assert.equal(body.classList.contains("ct-bnw-dark-points"),false);
+ manager.setSetting(themes.id,"ct-bnw-dark-points",true);
+ assert.equal(body.classList.contains("ct-bnw-dark-points"),true);
+ manager.clearSetting(themes.id,"ct-bnw-light-points");
+ manager.clearSetting(themes.id,"ct-bnw-dark-points");
+ for(const mode of ["light","dark"])assert.equal(body.classList.contains("ct-bnw-"+mode+"-points"),false);
+
  const light=themes.settings.find(x=>x.id==="catppuccin-theme-extended");
  const dark=themes.settings.find(x=>x.id==="catppuccin-theme-dark-extended");
  assert.equal(light.options.length,3);assert.equal(dark.options.length,2);
@@ -88,7 +99,7 @@ const CustomTheme=ctx.module.exports;
  assert.ok(manager.styleTag.textContent.includes("body.theme-dark.css-settings-manager{--ct-global-slot-13:171,205,239;"));
  manager.setSetting(themes.id,light.id,"ctp-nord-light");
  assert.equal(body.classList.contains("ctp-nord-light"),false);
- assert.equal(body.classList.contains("ctp-luminescence-light"),true);
+ assert.equal(body.classList.contains("ctp-notion-light"),true);
  manager.setSetting("anuppuccin-theme-settings","anp-h1-color-custom","color:#0055aa");
  assert.equal(body.classList.contains("ct-color-custom-h1"),true);
  assert.ok(manager.styleTag.textContent.includes("--ct-choice-h1:rgb(0,85,170)"));
@@ -101,6 +112,12 @@ const CustomTheme=ctx.module.exports;
  assert.equal(body.classList.contains("ct-h1-theme-default"),true);
  await manager.save();
  assert.equal(JSON.stringify(saved.__colorHistory),'["#0055aa","#ff0000"]');
+ // Regression: preserve the pre-plugin webfont declarations, plus per-mode
+ // and heading font mappings. Persistent downloads are an opt-in supplement.
+ const bundled=plugin.customThemeStyle.textContent;
+ for(const filename of ["RIDIBatang-subset.woff2","d2coding-ligature-full.woff2","d2coding-ligature-bold-full.woff2","bebas-neue-latin-400-normal.woff2","rampart-one-japanese-400-normal.woff2"])assert.ok(bundled.includes(filename));
+ assert.ok(bundled.includes("--font-text: var(--ct-editor-font, var(--vault-text-font))"));
+ assert.ok(bundled.includes("font-family: var(--h2-font, var(--vault-text-font)) !important"));
  const embedded=plugin.customThemeStyle;
  plugin.onunload();
  assert.equal(embedded.parentNode,null);

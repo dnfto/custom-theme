@@ -744,7 +744,7 @@ body.theme-dark {
 
 /*-Custom editor font-*/
 .markdown-source-view:not(.is-live-preview) {
-  --font-text: var(--anp-editor-font-source, var(--font-text-override)), var(--font-text-theme), var(--font-interface);
+  --font-text: var(--anp-editor-font-source, var(--vault-text-font));
   --h1-font: var(--font-text, inherit);
   --h2-font: var(--font-text, inherit);
   --h3-font: var(--font-text, inherit);
@@ -754,11 +754,11 @@ body.theme-dark {
 }
 
 .markdown-source-view.is-live-preview {
-  --font-text: var(--anp-editor-font-lp, var(--font-text-override)), var(--font-text-theme), var(--font-interface);
+  --font-text: var(--anp-editor-font-lp, var(--vault-text-font));
 }
 
 .markdown-preview-view {
-  --font-text: var(--anp-editor-font-rv, var(--font-text-override)), var(--font-text-theme), var(--font-interface);
+  --font-text: var(--anp-editor-font-rv, var(--vault-text-font));
 }
 
 /*-Highlighted gutter number-*/
@@ -6674,7 +6674,8 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local("D2Coding ligature Bold"), local("D2Coding Bold"), local("D2Coding-Bold");
+  src: local("D2Coding ligature Bold"), local("D2Coding Bold"), local("D2Coding-Bold"),
+    url("https://cdn.jsdelivr.net/gh/wan2land/d2coding/fonts/d2coding-ligature-bold-full.woff2") format("woff2");
 
   unicode-range: U+0020-007E, U+2000-206F, U+2070-218F, U+2190-24FF, U+25A0-25FF, U+2700-27BF, U+2900-297F, U+2B00-2BFF;
 }
@@ -6684,13 +6685,14 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local("D2Coding ligature Regular"), local("D2Coding"), local("D2Coding Regular");
+  src: local("D2Coding ligature Regular"), local("D2Coding"), local("D2Coding Regular"),
+    url("https://cdn.jsdelivr.net/gh/wan2land/d2coding/fonts/d2coding-ligature-full.woff2") format("woff2");
   unicode-range: U+0020-007E, U+2000-206F, U+2070-218F, U+2190-24FF, U+25A0-25FF, U+2700-27BF, U+2900-297F, U+2B00-2BFF;
 }
 
 @font-face {
   font-family: "RIDIBatang-subset";
-  src: local("RIDIBatang");
+  src: local("RIDIBatang"), url("https://cdn.jsdelivr.net/gh/TetraTheta/RIDIBatang-subset/dist/webfont/RIDIBatang-subset.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6716,7 +6718,7 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: local("RIDIBatang");
+  src: local("RIDIBatang"), url("https://cdn.jsdelivr.net/gh/TetraTheta/RIDIBatang-subset/dist/webfont/RIDIBatang-subset.woff2") format("woff2");
   unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF;
 }
 
@@ -6725,7 +6727,8 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
-  src: local("Bebas Neue"), local("BebasNeue-Regular");
+  src: local("Bebas Neue"), local("BebasNeue-Regular"),
+    url("https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5.2.5/files/bebas-neue-latin-400-normal.woff2") format("woff2");
   unicode-range: U+0020-007E;
 }
 
@@ -6734,8 +6737,16 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
-  src: local("Rampart One"), local("RampartOne-Regular");
+  src: local("Rampart One"), local("RampartOne-Regular"),
+    url("https://cdn.jsdelivr.net/npm/@fontsource/rampart-one@5.2.5/files/rampart-one-japanese-400-normal.woff2") format("woff2");
   unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "CT Korean System";
+  src: local("Apple SD Gothic Neo"), local("Noto Sans CJK KR"), local("Noto Sans KR"), local("Malgun Gothic");
+  font-style: normal;
+  unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF;
 }
 
 /* Shared typography. Component sizing belongs in code-block.css / table.css.
@@ -6743,10 +6754,10 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
  * Latin text retains the original D2Coding web-font fallback.
  */
 body {
-  --vault-text-font: "D2Coding", "RIDIBatang-subset", "Japanese-Font",
+  --vault-text-font: "D2Coding", "RIDIBatang-subset", "CT Korean System", "Japanese-Font",
     "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic",
     "Meiryo", sans-serif;
-  --vault-heading-font: "D2Coding", "H1-KO", "H1-EN", "H1-JA",
+  --vault-heading-font: "D2Coding", "H1-KO", "CT Korean System", "H1-EN", "H1-JA",
     "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
   --vault-code-font: Menlo, Monaco, Consolas, "Andale Mono", "Ubuntu Mono", monospace;
   --vault-body-size: var(--ct-desktop-body-size, 17px);
@@ -6808,7 +6819,8 @@ body.theme-dark.anp-theme-ext-dark.ctp-notion-dark {
   --h4-line-height: var(--ct-h4-line-height, 1.4) !important;
   --h5-line-height: var(--ct-h5-line-height, 1.4) !important;
   --h6-line-height: var(--ct-h6-line-height, 1.4) !important;
-  font-family: var(--ct-editor-font, var(--vault-text-font)) !important;
+  --font-text: var(--ct-editor-font, var(--vault-text-font));
+  font-family: var(--font-text) !important;
   font-size: var(--vault-body-size) !important;
   line-height: var(--vault-body-leading) !important;
   letter-spacing: var(--vault-letter-spacing);
@@ -6816,7 +6828,7 @@ body.theme-dark.anp-theme-ext-dark.ctp-notion-dark {
 
 .markdown-source-view.mod-cm6 .cm-scroller,
 .markdown-source-view.mod-cm6 .cm-content {
-  font-family: inherit;
+  font-family: var(--ct-editor-font, var(--vault-text-font));
   font-size: inherit;
   line-height: inherit;
   letter-spacing: inherit;
@@ -7829,3 +7841,134 @@ body.theme-dark.anp-theme-ext-dark.ct-color-custom-accent-dark {
 body.ct-color-custom-math-inline span.math:not(.math-block) { color: var(--ct-choice-math-inline); }
 body.ct-color-custom-math-block .math-block { color: var(--ct-choice-math-block); }
 /* Existing per-theme monochrome callouts retain their color overrides. */
+
+/* BNW Light only: distinguish inactive titles without changing active tabs. */
+body.theme-light.anp-theme-ext-light.ctp-notion-light .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title {
+  color: #898989;
+}
+
+/* Keep per-mode fonts authoritative over the core appearance CSS, even if
+   Obsidian regenerates its appearance style after the plugin initializes. */
+body.css-settings-manager {
+  --font-text: var(--vault-text-font);
+  --font-interface: var(--ct-interface-font, var(--vault-text-font));
+  --font-monospace: var(--vault-code-font);
+}
+body.css-settings-manager :is(.markdown-source-view.mod-cm6, .markdown-preview-view) {
+  --font-text: var(--ct-editor-font, var(--vault-text-font));
+}
+body.css-settings-manager .markdown-rendered h2,
+body.css-settings-manager .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  font-family: var(--h2-font, var(--vault-text-font)) !important;
+}
+body.css-settings-manager .markdown-rendered h3,
+body.css-settings-manager .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 {
+  font-family: var(--h3-font, var(--vault-text-font)) !important;
+}
+body.css-settings-manager .markdown-rendered h4,
+body.css-settings-manager .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 {
+  font-family: var(--h4-font, var(--vault-text-font)) !important;
+}
+body.css-settings-manager .markdown-rendered h5,
+body.css-settings-manager .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5 {
+  font-family: var(--h5-font, var(--vault-text-font)) !important;
+}
+body.css-settings-manager .markdown-rendered h6,
+body.css-settings-manager .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 {
+  font-family: var(--h6-font, var(--vault-text-font)) !important;
+}
+
+/* BNW point-color variants: shared by reading, live preview and source. */
+body.theme-light.anp-theme-ext-light.ctp-notion-light {
+  --ct-bnw-point-bold: var(--ct-notion-light-bold, #7db7d4);
+  --ct-bnw-point-italic: var(--ct-notion-light-italic, #e794a7);
+  --ct-bnw-point-link: var(--ct-notion-light-link, #7db7d4);
+  --ct-bnw-point-highlight: var(--ct-notion-light-highlight, #cde5ef);
+  --ct-bnw-point-highlight-active: var(--ct-notion-light-highlight-active, #9cc9de);
+  --ct-bnw-point-highlight-text: var(--ct-notion-light-highlight-text, #383a42);
+}
+body.theme-dark.anp-theme-ext-dark.ctp-notion-dark {
+  --ct-bnw-point-bold: var(--ct-notion-dark-bold, #7db7d4);
+  --ct-bnw-point-italic: var(--ct-notion-dark-italic, #e794a7);
+  --ct-bnw-point-link: var(--ct-notion-dark-link, #7db7d4);
+  --ct-bnw-point-highlight: var(--ct-notion-dark-highlight, #e5f1f6);
+  --ct-bnw-point-highlight-active: var(--ct-notion-dark-highlight-active, #b1d4e5);
+  --ct-bnw-point-highlight-text: var(--ct-notion-dark-highlight-text, #383a42);
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light.ct-bnw-light-points, .theme-dark.anp-theme-ext-dark.ctp-notion-dark.ct-bnw-dark-points).anp-decoration-toggle:not(.ct-bold-theme-default) {
+  --ct-bnw-point-bold: rgb(var(--anp-bold-color, var(--ctp-ext-text)));
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light.ct-bnw-light-points, .theme-dark.anp-theme-ext-dark.ctp-notion-dark.ct-bnw-dark-points).anp-decoration-toggle:not(.ct-italic-theme-default) {
+  --ct-bnw-point-italic: rgb(var(--anp-italic-color, var(--ctp-ext-text)));
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light.ct-bnw-light-points, .theme-dark.anp-theme-ext-dark.ctp-notion-dark.ct-bnw-dark-points).anp-decoration-toggle:not(.ct-highlight-theme-default) {
+  --ct-bnw-point-highlight: rgba(var(--anp-highlight-color, var(--ctp-ext-overlay1)), .2);
+  --ct-bnw-point-highlight-active: rgba(var(--anp-highlight-color, var(--ctp-ext-overlay1)), .4);
+  --ct-bnw-point-highlight-text: var(--text-normal);
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light.ct-bnw-light-points, .theme-dark.anp-theme-ext-dark.ctp-notion-dark.ct-bnw-dark-points).ct-color-custom-bold {
+  --ct-bnw-point-bold: var(--ct-choice-bold);
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light.ct-bnw-light-points, .theme-dark.anp-theme-ext-dark.ctp-notion-dark.ct-bnw-dark-points).ct-color-custom-italic {
+  --ct-bnw-point-italic: var(--ct-choice-italic);
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light.ct-bnw-light-points, .theme-dark.anp-theme-ext-dark.ctp-notion-dark.ct-bnw-dark-points).ct-color-custom-highlight {
+  --ct-bnw-point-highlight: var(--ct-choice-highlight);
+  --ct-bnw-point-highlight-active: var(--ct-choice-highlight);
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light:not(.ct-bnw-light-points), .theme-dark.anp-theme-ext-dark.ctp-notion-dark:not(.ct-bnw-dark-points)) {
+  --ct-bnw-point-bold: var(--text-normal);
+  --ct-bnw-point-italic: var(--text-muted);
+  --ct-bnw-point-link: var(--text-muted);
+  --ct-bnw-point-highlight: color-mix(in srgb, var(--text-normal) 16%, var(--background-primary));
+  --ct-bnw-point-highlight-active: color-mix(in srgb, var(--text-normal) 26%, var(--background-primary));
+  --ct-bnw-point-highlight-text: var(--text-normal);
+}
+/* Set these variables at the note root and its rendered/CM content, not only
+   at body: Obsidian can declare its own decoration colors on nested views. */
+body.css-settings-manager:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover, .markdown-rendered, .cm-s-obsidian):not(.callout, .callout *) {
+  --bold-color: var(--ct-bnw-point-bold) !important;
+  --italic-color: var(--ct-bnw-point-italic) !important;
+  --link-color: var(--ct-bnw-point-link) !important;
+  --link-color-hover: var(--ct-bnw-point-link) !important;
+  --link-external-color: var(--ct-bnw-point-link) !important;
+  --link-external-color-hover: var(--ct-bnw-point-link) !important;
+  --link-unresolved-color: var(--ct-bnw-point-link) !important;
+  --link-unresolved-color-hover: var(--ct-bnw-point-link) !important;
+  --text-highlight-bg: var(--ct-bnw-point-highlight) !important;
+  --text-highlight-bg-active: var(--ct-bnw-point-highlight-active) !important;
+  --ct-highlight-text: var(--ct-bnw-point-highlight-text) !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) :is(strong, b, .cm-strong, .cm-formatting-strong):not(.callout *, .decorations-normal-toggle *, code *) {
+  color: var(--bold-color) !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) :is(em, i, .cm-em, .cm-formatting-em):not(.callout *, .decorations-normal-toggle *, code *) {
+  color: var(--italic-color) !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) :is(a.internal-link, a.external-link, .cm-hmd-internal-link, .cm-link, .cm-url):not(.callout *) {
+  color: var(--link-color) !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) :is(mark, .cm-highlight, .cm-formatting-highlight):not(.callout *, .obsidian-search-match-highlight) {
+  background-color: var(--text-highlight-bg) !important;
+  color: var(--ct-highlight-text) !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light:not(.ct-bnw-light-points), .theme-dark.anp-theme-ext-dark.ctp-notion-dark:not(.ct-bnw-dark-points)) :is(.markdown-preview-view, .markdown-source-view.mod-cm6) {
+  --h1-color: var(--text-normal) !important;
+  --h2-color: var(--text-normal) !important;
+  --h3-color: var(--text-normal) !important;
+  --h4-color: var(--text-normal) !important;
+  --h5-color: var(--text-normal) !important;
+  --h6-color: var(--text-normal) !important;
+}
+/* The sync state used the note accent (charcoal even on a charcoal frame).
+   Inherit the status bar's foreground instead, respecting floating/fixed bars. */
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) .status-bar .gitsync-status-bar--syncing {
+  color: var(--status-bar-text-color, var(--text-muted)) !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) .status-bar .gitsync-status-bar--syncing :is(.gitsync-status-text, .gitsync-status-icon, .svg-icon) {
+  color: inherit !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered).decorations-normal-toggle {
+  --bold-color: var(--text-normal) !important;
+  --italic-color: var(--text-normal) !important;
+}

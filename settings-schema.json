@@ -8,7 +8,7 @@
         "title": "Light theme",
         "type": "class-select",
         "allowEmpty": false,
-        "default": "ctp-luminescence-light",
+        "default": "ctp-notion-light",
         "options": [
           {
             "label": "pastel pink light",
@@ -40,6 +40,20 @@
             "value": "ctp-atom-dark"
           }
         ]
+      },
+      {
+        "id": "ct-bnw-light-points",
+        "title": "BNW Light — point colors",
+        "description": "On uses the colored note accents in all three views; off uses monochrome.",
+        "type": "class-toggle",
+        "default": false
+      },
+      {
+        "id": "ct-bnw-dark-points",
+        "title": "BNW Dark — point colors",
+        "description": "On uses the colored note accents in all three views; off uses monochrome.",
+        "type": "class-toggle",
+        "default": false
       },
       {
         "id": "anp-theme-ext-amoled",
@@ -3304,13 +3318,13 @@
         "id": "vault-text-font",
         "title": "Main text font family",
         "type": "variable-text",
-        "default": "\"D2Coding\", \"RIDIBatang-subset\", \"Japanese-Font\", \"Hiragino Sans\", \"Noto Sans CJK JP\", \"Noto Sans JP\", \"Yu Gothic\", \"Meiryo\", sans-serif"
+        "default": "\"D2Coding\", \"RIDIBatang-subset\", \"CT Korean System\", \"Japanese-Font\", \"Hiragino Sans\", \"Noto Sans CJK JP\", \"Noto Sans JP\", \"Yu Gothic\", \"Meiryo\", sans-serif"
       },
       {
         "id": "vault-heading-font",
         "title": "H1 fallback font family",
         "type": "variable-text",
-        "default": "\"D2Coding\", \"H1-KO\", \"H1-EN\", \"H1-JA\", \"Hiragino Sans\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif"
+        "default": "\"D2Coding\", \"H1-KO\", \"CT Korean System\", \"H1-EN\", \"H1-JA\", \"Hiragino Sans\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif"
       },
       {
         "id": "vault-code-font",

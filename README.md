@@ -12,7 +12,7 @@ A standalone appearance plugin for Obsidian with five light and dark palettes, c
 | bnw light | pastel blue dark |
 | pastel blue light | |
 
-Go to **Settings → Custom Theme** to select a light and a dark preset. Obsidian's normal light/dark appearance setting decides which preset is active.
+Go to **Settings → Custom Theme** to select a light and a dark preset. Obsidian's normal light/dark appearance setting decides which preset is active. Defaults: bnw light and bnw dark; the view header is visible.
 
 For consistent results, select the Default appearance theme and disable other theme-specific snippets that overlap with this plugin. Custom Theme does not enable or disable other plugins or change your selected appearance theme on your behalf.
 
@@ -24,7 +24,7 @@ For consistent results, select the Default appearance theme and disable other th
 - Adjustable desktop and mobile typography, and collapsible layout settings which are rendered on demand.
 - No dependency on a separate appearance-management plugin.
 
-The included font stacks use locally installed fonts and system fallbacks. To get the original multilingual typography, install D2Coding, RIDIBatang, Bebas Neue, and Rampart One on your device as appropriate. Custom Theme does not download fonts.
+The included font stacks use locally installed fonts and system fallbacks. To get the original multilingual typography, install D2Coding, RIDIBatang, Bebas Neue, and Rampart One on your device as appropriate. No font binaries are bundled. The browser fetches the original web fonts from jsDelivr when needed. In Fonts → Optional font downloads, choose individual fonts to fetch from jsDelivr and cache on this device for offline use.
 
 ## Installation
 
@@ -36,7 +36,7 @@ Download the three assets from a [GitHub release](https://github.com/dnfto/custo
 - `manifest.json`
 - `styles.css`
 
-The plugin stores its settings and color history in the vault's own plugin data file. No account, telemetry, background network requests, or external storage is required. Custom font names and user-provided CSS values can reference resources that you explicitly choose; the shipped defaults use only local resources.
+The plugin stores its settings and color history in the vault's own plugin data file. No account, telemetry, or external user-data storage is required. The default font stacks use webfont files hosted by jsDelivr (cdn.jsdelivr.net), requested by the browser when needed for rendering. Requests disclose ordinary connection metadata such as the IP address to the CDN, but do not send note contents or plugin settings. Optional font downloads can cache those same public files locally for offline use.
 
 ### Community directory
 
@@ -70,3 +70,5 @@ Support the original theme author: https://www.buymeacoffee.com/anubisnekhet.
 The native settings controller is an independent implementation inspired by [Style Settings](https://github.com/community-archive/obsidian-style-settings) by mgmeyers. No Style Settings runtime, external color library, or remote font asset is bundled.
 
 See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution.
+
+**BNW point colors:** The independent BNW Light and BNW Dark switches under Themes default to off (monochrome). Colored mode uses the selected note accents in Reading, Live Preview and Source; monochrome mode uses neutral text, links and highlights without changing other themes or the frame.
