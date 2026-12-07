@@ -1,0 +1,10 @@
+{
+  "id": "custom-theme",
+  "name": "Custom Theme",
+  "version": "1.2.0",
+  "minAppVersion": "1.15.1",
+  "description": "Personalize your workspace with five light and dark palettes, custom fonts, layout controls, and a color picker with saved swatches.",
+  "author": "dnfto",
+  "authorUrl": "https://github.com/dnfto",
+  "isDesktopOnly": false
+}
