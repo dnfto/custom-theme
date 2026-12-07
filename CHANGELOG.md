@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+
+- Fix BNW point-color links inside rendered callouts, including internal, unresolved, aliased and external links.
+- Keep Reading, Live Preview and Source link colors consistent in both BNW variants.
+
 ## 1.3.1
 
 - Fix a settings-window freeze on Obsidian 1.15.1 caused by asynchronous font-cache status updates.

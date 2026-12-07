@@ -124,6 +124,10 @@ const CustomTheme=ctx.module.exports;
  assert.ok(!tabSource.includes(".then("));
  const renderSource=vm.runInNewContext("CustomThemeTab.prototype.render.toString()",ctx);
  assert.ok(renderSource.includes("this.lazy(fonts"));
+ // Rendered callout links must follow the same selected color as source tokens.
+ const calloutLinkRule=bundled.match(/\.callout \{[^{}]*--link-color: var\(--ct-bnw-point-link, var\(--text-muted\)\)/);
+ assert.ok(calloutLinkRule);
+ assert.match(bundled,/\.cm-underline\)\s*\{\s*color: var\(--ct-bnw-point-link\) !important;/);
  const embedded=plugin.customThemeStyle;
  plugin.onunload();
  assert.equal(embedded.parentNode,null);

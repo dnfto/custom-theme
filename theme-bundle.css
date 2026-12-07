@@ -7489,8 +7489,8 @@ body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme
   color: var(--ct-highlight-text, #383a42) !important;
 }
 
-/* Notion callouts are entirely monochrome, regardless of the callout type
- * or the colored text decorations used elsewhere in the note. */
+/* BNW callout frames and other decorations stay monochrome. Links follow
+ * the BNW point-color switch, including the rendered callout content. */
 body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) .callout {
   --callout-color: var(--ctp-ext-overlay2) !important;
   --anp-bold-color: var(--ctp-ext-text);
@@ -7500,12 +7500,12 @@ body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme
   --italic-color: var(--text-muted) !important;
   --text-highlight-bg: rgba(var(--ctp-ext-overlay1), 0.2) !important;
   --text-highlight-bg-active: rgba(var(--ctp-ext-overlay1), 0.4) !important;
-  --link-color: var(--text-muted) !important;
-  --link-color-hover: var(--text-normal) !important;
-  --link-external-color: var(--text-muted) !important;
-  --link-external-color-hover: var(--text-normal) !important;
-  --link-unresolved-color: var(--text-muted) !important;
-  --link-unresolved-color-hover: var(--text-normal) !important;
+  --link-color: var(--ct-bnw-point-link, var(--text-muted)) !important;
+  --link-color-hover: var(--ct-bnw-point-link, var(--text-muted)) !important;
+  --link-external-color: var(--ct-bnw-point-link, var(--text-muted)) !important;
+  --link-external-color-hover: var(--ct-bnw-point-link, var(--text-muted)) !important;
+  --link-unresolved-color: var(--ct-bnw-point-link, var(--text-muted)) !important;
+  --link-unresolved-color-hover: var(--ct-bnw-point-link, var(--text-muted)) !important;
   --link-unresolved-decoration-color: rgba(var(--ctp-ext-overlay1), 0.3);
 }
 
@@ -7945,8 +7945,8 @@ body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme
 body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) :is(em, i, .cm-em, .cm-formatting-em):not(.callout *, .decorations-normal-toggle *, code *) {
   color: var(--italic-color) !important;
 }
-body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) :is(a.internal-link, a.external-link, .cm-hmd-internal-link, .cm-link, .cm-url):not(.callout *) {
-  color: var(--link-color) !important;
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover, .markdown-rendered) :is(a.internal-link, a.external-link, .cm-hmd-internal-link, .cm-link, .cm-url, :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline) {
+  color: var(--ct-bnw-point-link) !important;
 }
 body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) :is(mark, .cm-highlight, .cm-formatting-highlight):not(.callout *, .obsidian-search-match-highlight) {
   background-color: var(--text-highlight-bg) !important;
