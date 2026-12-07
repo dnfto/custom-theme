@@ -6,6 +6,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -21,12 +23,19 @@ jobs:
       - run: npm test
       - name: Verify release version
         run: node -e "if(require('./manifest.json').version !== process.env.GITHUB_REF_NAME) throw new Error('Tag and manifest version differ')"
+      - name: Attest release assets
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
       - name: Publish release assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            echo "Release already exists."
+            gh release upload "$GITHUB_REF_NAME" main.js manifest.json styles.css --clobber
           else
-            gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+            gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css --verify-tag --title "Custom Theme $GITHUB_REF_NAME" --generate-notes
           fi

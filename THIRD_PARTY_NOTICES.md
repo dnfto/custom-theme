@@ -22,4 +22,4 @@ The appearance settings design was inspired by Style Settings. The current plugi
 
 ## Fonts
 
-D2Coding, RIDIBatang, Bebas Neue, and Rampart One are optional user-installed fonts. No font binaries are bundled. The CSS requests webfont files from jsDelivr when needed. Users can also optionally download individual WOFF2 files in the settings panel for persistent offline use. Sources: https://github.com/wan2land/d2coding, https://github.com/TetraTheta/RIDIBatang-subset (SIL OFL), and https://fontsource.org/ (Bebas Neue and Rampart One).
+D2Coding, RIDIBatang, Bebas Neue, and Rampart One are optional user-installed fonts. No font binaries are bundled. The plugin requests selected missing webfont files from jsDelivr using Obsidian requestUrl. CSS references local fonts only. Users can also optionally download individual WOFF2 files in the settings panel for persistent offline use. Sources: https://github.com/wan2land/d2coding, https://github.com/TetraTheta/RIDIBatang-subset (SIL OFL), and https://fontsource.org/ (Bebas Neue and Rampart One).

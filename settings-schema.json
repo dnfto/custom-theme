@@ -3308,6 +3308,13 @@
         "format": "px"
       },
       {
+        "id": "ct-auto-webfonts",
+        "title": "Automatically load missing web fonts",
+        "type": "class-toggle",
+        "default": true,
+        "description": "Load selected missing fonts from jsDelivr without storing font files. Turn off to use only installed or explicitly downloaded fonts."
+      },
+      {
         "id": "ct-interface-font",
         "title": "Interface font family",
         "type": "variable-text",

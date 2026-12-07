@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.3
+
+- Remove external URLs from CSS; load selected missing fonts through the plugin using requestUrl and FontFace.
+- Add an option to disable automatic webfont loading while retaining explicit offline font downloads.
+- Remove redundant CSS declarations without changing the final styles.
+- Build, attest and publish release assets through GitHub Actions.
+
 ## 1.3.2
 
 - Fix BNW point-color links inside rendered callouts, including internal, unresolved, aliased and external links.

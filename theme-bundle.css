@@ -779,7 +779,6 @@ body.theme-dark {
 }
 .markdown-source-view.mod-cm6 .edit-block-button:hover {
   background-color: var(--background-secondary);
-  background-color: var(--background-secondary);
   opacity: 1;
 }
 
@@ -5187,7 +5186,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5212,7 +5210,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5237,7 +5234,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5262,7 +5258,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5287,7 +5282,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5312,7 +5306,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5337,7 +5330,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5362,7 +5354,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5387,7 +5378,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5412,7 +5402,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5437,7 +5426,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -5462,7 +5450,6 @@ None of the original code was used and the feature was implemented from scratch.
   height: calc(var(--font-ui-medium) + 3px);
   width: calc(var(--font-ui-medium) + 3px);
   margin-left: calc(-0.5 * var(--size-4-1));
-  margin-right: calc(var(--size-4-2) - 3px);
   transition: transform 0.1s;
   vertical-align: text-top;
   margin-right: 0;
@@ -6666,16 +6653,14 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
 
 
 /* Local vault snippet: fonts.css */
-/* Language-specific fonts must apply when their downloads finish.
- * Do not use optional here: a slow first load would retain fallback fonts
- * until a later render, making headings vary with cache/network timing. */
+/* CSS font faces reference installed fonts only. The plugin loads optional
+ * webfont bytes via Obsidian requestUrl and registers them with FontFace. */
 @font-face {
   font-family: "D2Coding";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local("D2Coding ligature Bold"), local("D2Coding Bold"), local("D2Coding-Bold"),
-    url("https://cdn.jsdelivr.net/gh/wan2land/d2coding/fonts/d2coding-ligature-bold-full.woff2") format("woff2");
+  src: local("D2Coding ligature Bold"), local("D2Coding Bold"), local("D2Coding-Bold");
 
   unicode-range: U+0020-007E, U+2000-206F, U+2070-218F, U+2190-24FF, U+25A0-25FF, U+2700-27BF, U+2900-297F, U+2B00-2BFF;
 }
@@ -6685,14 +6670,13 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local("D2Coding ligature Regular"), local("D2Coding"), local("D2Coding Regular"),
-    url("https://cdn.jsdelivr.net/gh/wan2land/d2coding/fonts/d2coding-ligature-full.woff2") format("woff2");
+  src: local("D2Coding ligature Regular"), local("D2Coding"), local("D2Coding Regular");
   unicode-range: U+0020-007E, U+2000-206F, U+2070-218F, U+2190-24FF, U+25A0-25FF, U+2700-27BF, U+2900-297F, U+2B00-2BFF;
 }
 
 @font-face {
   font-family: "RIDIBatang-subset";
-  src: local("RIDIBatang"), url("https://cdn.jsdelivr.net/gh/TetraTheta/RIDIBatang-subset/dist/webfont/RIDIBatang-subset.woff2") format("woff2");
+  src: local("RIDIBatang");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6718,7 +6702,7 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: local("RIDIBatang"), url("https://cdn.jsdelivr.net/gh/TetraTheta/RIDIBatang-subset/dist/webfont/RIDIBatang-subset.woff2") format("woff2");
+  src: local("RIDIBatang");
   unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF;
 }
 
@@ -6727,8 +6711,7 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
-  src: local("Bebas Neue"), local("BebasNeue-Regular"),
-    url("https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5.2.5/files/bebas-neue-latin-400-normal.woff2") format("woff2");
+  src: local("Bebas Neue"), local("BebasNeue-Regular");
   unicode-range: U+0020-007E;
 }
 
@@ -6737,8 +6720,7 @@ body.code-styler pre.code-styler-pre button.copy-code-button::after {
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
-  src: local("Rampart One"), local("RampartOne-Regular"),
-    url("https://cdn.jsdelivr.net/npm/@fontsource/rampart-one@5.2.5/files/rampart-one-japanese-400-normal.woff2") format("woff2");
+  src: local("Rampart One"), local("RampartOne-Regular");
   unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 

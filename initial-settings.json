@@ -273,5 +273,6 @@
   "custom-theme-details@@ct-atom-dark-selection": "#2b4653",
   "custom-theme-details@@ct-atom-dark-active-code-line": "#25333d",
   "anuppuccin-theme-settings-extended@@ct-bnw-light-points": false,
-  "anuppuccin-theme-settings-extended@@ct-bnw-dark-points": false
+  "anuppuccin-theme-settings-extended@@ct-bnw-dark-points": false,
+  "custom-theme-details@@ct-auto-webfonts": true
 }

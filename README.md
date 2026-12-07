@@ -24,7 +24,7 @@ For consistent results, select the Default appearance theme and disable other th
 - Adjustable desktop and mobile typography, and collapsible layout settings which are rendered on demand.
 - No dependency on a separate appearance-management plugin.
 
-The included font stacks use locally installed fonts and system fallbacks. To get the original multilingual typography, install D2Coding, RIDIBatang, Bebas Neue, and Rampart One on your device as appropriate. No font binaries are bundled. The browser fetches the original web fonts from jsDelivr when needed. In Fonts → Optional font downloads, choose individual fonts to fetch from jsDelivr and cache on this device for offline use.
+The included font stacks use locally installed fonts and system fallbacks. To get the original multilingual typography, install D2Coding, RIDIBatang, Bebas Neue, and Rampart One on your device as appropriate. No font binaries are bundled. The plugin fetches selected missing web fonts from jsDelivr using Obsidian’s requestUrl API and registers the font bytes in memory. CSS uses local fonts only. Automatic loading can be disabled in Fonts. In Fonts → Optional font downloads, choose individual fonts to fetch from jsDelivr and cache on this device for offline use.
 
 ## Installation
 
@@ -36,7 +36,7 @@ Download the three assets from a [GitHub release](https://github.com/dnfto/custo
 - `manifest.json`
 - `styles.css`
 
-The plugin stores its settings and color history in the vault's own plugin data file. No account, telemetry, or external user-data storage is required. The default font stacks use webfont files hosted by jsDelivr (cdn.jsdelivr.net), requested by the browser when needed for rendering. Requests disclose ordinary connection metadata such as the IP address to the CDN, but do not send note contents or plugin settings. Optional font downloads can cache those same public files locally for offline use.
+The plugin stores its settings and color history in the vault's own plugin data file. No account, telemetry, or external user-data storage is required. The default font stacks use webfont files hosted by jsDelivr (cdn.jsdelivr.net), requested by the plugin when a selected font is missing locally (unless automatic webfont loading is disabled). Requests disclose ordinary connection metadata such as the IP address to the CDN, but do not send note contents or plugin settings. Optional font downloads can cache those same public files locally for offline use.
 
 ### Community directory
 

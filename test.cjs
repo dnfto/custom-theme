@@ -38,7 +38,13 @@ const events=new Map();
 const workspace={on(name,cb){let a=events.get(name)||[];a.push(cb);events.set(name,a);return {name,cb};},
   trigger(name,...args){for(const cb of events.get(name)||[])cb(...args);},
   onLayoutReady(cb){cb();},getLeavesOfType(){return [];},detachLeavesOfType(){}};
-const app={plugins,customCss:css,workspace,commands:{removeCommand(){}}};
+const fontCache=new Map(), dirs=new Set();
+const adapter={async exists(p){return fontCache.has(p)||dirs.has(p);},async mkdir(p){dirs.add(p);},async readBinary(p){return fontCache.get(p);},async writeBinary(p,v){fontCache.set(p,v);}};
+const app={plugins,customCss:css,workspace,vault:{adapter,configDir:".obsidian"},commands:{removeCommand(){}}};
+const activeFonts=new Set();document.fonts=activeFonts;
+class FakeFontFace {constructor(family,bytes,opts){this.family=family;this.bytes=bytes;this.opts=opts;}async load(){return this;}}
+let fontRequests=0;
+const requestUrl=async()=>{fontRequests++;return {status:200,arrayBuffer:new Uint8Array([119,79,70,50]).buffer};};
 const Base=class{};
 class Plugin extends Base {
   constructor(){super();this.app=app;this.cleanups=[];this.manifest={id:"custom-theme"};}
@@ -49,8 +55,8 @@ class Plugin extends Base {
   registerEvent(ref){this.cleanups.push(()=>{const a=events.get(ref.name);const i=a.indexOf(ref.cb);if(i>=0)a.splice(i,1);});}
   register(cb){this.cleanups.push(cb);}
 }
-const obsidian=new Proxy({Plugin,PluginSettingTab:Base,Component:Base,ItemView:Base,Modal:Base,Notice:Base},{get:(o,k)=>o[k]||Base});
-const ctx={module:{exports:{}},exports:{},require:id=>id==="obsidian"?obsidian:require(id),console,
+const obsidian=new Proxy({requestUrl,Plugin,PluginSettingTab:Base,Component:Base,ItemView:Base,Modal:Base,Notice:Base},{get:(o,k)=>o[k]||Base});
+const ctx={module:{exports:{}},exports:{},require:id=>id==="obsidian"?obsidian:require(id),console,FontFace:FakeFontFace,DataView,
   localStorage:{getItem(){return null}},document,navigator:{language:"en"},setTimeout,clearTimeout,
   getComputedStyle(){return {getPropertyValue(){return "";}}}};
 ctx.window=ctx; ctx.self=ctx; ctx.globalThis=ctx; ctx.activeWindow=ctx;
@@ -112,10 +118,25 @@ const CustomTheme=ctx.module.exports;
  assert.equal(body.classList.contains("ct-h1-theme-default"),true);
  await manager.save();
  assert.equal(JSON.stringify(saved.__colorHistory),'["#0055aa","#ff0000"]');
+ assert.equal(fontRequests,0);
+ const pack=vm.runInNewContext("FONT_DOWNLOADS[0]",ctx);
+ await plugin.downloadFontPack(pack);
+ assert.equal(fontRequests,1);assert.equal(activeFonts.size,2);assert.equal(await plugin.fontPackCached(pack),true);
+ await plugin.downloadFontPack(pack);assert.equal(fontRequests,1);
+ // Auto-loaded fonts are memory-only and can be disabled.
+ plugin.hasLocalFont=async()=>false;
+ manager.setSetting("custom-theme-details","ct-auto-webfonts",false);
+ await plugin.loadAutomaticFonts();assert.equal(fontRequests,1);
+ manager.setSetting("custom-theme-details","ct-auto-webfonts",true);
+ await plugin.loadAutomaticFonts();assert.equal(fontRequests,5);
+ assert.equal(plugin.fontFiles.size,5);assert.equal(plugin.cachedFontFiles.size,1);
+ assert.equal(fontCache.size,1);
+
  // Regression: preserve the pre-plugin webfont declarations, plus per-mode
  // and heading font mappings. Persistent downloads are an opt-in supplement.
  const bundled=plugin.customThemeStyle.textContent;
- for(const filename of ["RIDIBatang-subset.woff2","d2coding-ligature-full.woff2","d2coding-ligature-bold-full.woff2","bebas-neue-latin-400-normal.woff2","rampart-one-japanese-400-normal.woff2"])assert.ok(bundled.includes(filename));
+ assert.ok(!/url\(\s*["']?https?:/i.test(bundled));
+ assert.ok(bundled.includes('font-family: "RIDIBatang-subset"'));
  assert.ok(bundled.includes("--font-text: var(--ct-editor-font, var(--vault-text-font))"));
  assert.ok(bundled.includes("font-family: var(--h2-font, var(--vault-text-font)) !important"));
  // Font download rows must never asynchronously mutate Setting descriptions.
@@ -130,7 +151,7 @@ const CustomTheme=ctx.module.exports;
  assert.match(bundled,/\.cm-underline\)\s*\{\s*color: var\(--ct-bnw-point-link\) !important;/);
  const embedded=plugin.customThemeStyle;
  plugin.onunload();
- assert.equal(embedded.parentNode,null);
+ assert.equal(embedded.parentNode,null);assert.equal(activeFonts.size,0);
  assert.equal(body.classList.contains("ctp-rosepine-light"),false);
  assert.equal(body.classList.contains("ctp-luminescence-light"),false);
  console.log("PASS: lightweight standalone runtime, 5 palettes, native settings manager, custom UI font, themed color, live variables, cleanup.");
