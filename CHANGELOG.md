@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Fix a settings-window freeze on Obsidian 1.15.1 caused by asynchronous font-cache status updates.
+- Lazily render font settings and optional download controls; use synchronous cache state and notices.
+
 ## 1.3.0
 
 - Default to monochrome BNW Light and Dark, with independent optional point colors.

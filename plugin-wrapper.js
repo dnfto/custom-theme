@@ -284,26 +284,34 @@ class CustomThemeTab extends PluginSettingTab {
     const themes=CT_SCHEMAS[0];root.createEl("h3",{text:"Themes"});
     for(const f of themes.settings)this.renderField(root,themes.id,f);
     const fonts=this.details(root,"Fonts","Current font stacks are the defaults. Set an individual font or a custom fallback list.");
-    fonts.open=true;
-    const downloads=this.details(fonts,"Optional font downloads","Web fonts load from jsDelivr as needed, just like the original theme CSS. Download individual fonts to use offline; files remain on this device.");
-    for(const pack of FONT_DOWNLOADS){
-      const row=new Setting(downloads).setName(pack.name).setDesc("Checking local cache…");
-      this.plugin.fontPackCached(pack).then(cached=>row.setDesc(cached?"Downloaded on this device":"Not downloaded")).catch(()=>row.setDesc("Cache unavailable"));
-      row.addButton(b=>b.setButtonText("Download").onClick(async()=>{
-        b.setDisabled(true);row.setDesc("Downloading…");
-        try{await this.plugin.downloadFontPack(pack);row.setDesc("Downloaded on this device");new Notice(pack.name+" ready.");}
-        catch(e){row.setDesc("Download failed; system fallback remains available.");new Notice("Font download failed: "+e.message);}
-        finally{b.setDisabled(false);}
-      }));
+    this.lazy(fonts,()=>this.renderFonts(fonts));
+    for(const group of CT_SCHEMAS.slice(1)){
+      const d=this.details(root,group.name.replace("Custom Theme - ",""),"");
+      this.lazy(d,()=>this.renderTree(d,group));
     }
+  }
+  renderFonts(fonts){
+    const downloads=this.details(fonts,"Optional font downloads","Web fonts load from jsDelivr as needed, just like the original theme CSS. Download individual fonts to use offline; files remain on this device.");
+    this.lazy(downloads,()=>this.renderFontDownloads(downloads));
     const fontList=[];
     for(const group of CT_SCHEMAS)for(const f of group.settings)if(FONT_IDS.has(f.id))fontList.push({section:group.id,field:f});
     const order=["vault-text-font","ct-interface-font","vault-code-font","vault-heading-font","anp-editor-font-rv","anp-editor-font-lp","anp-editor-font-source",...Array.from({length:6},(_,i)=>"ct-h"+(i+1)+"-font")];
     fontList.sort((a,b)=>order.indexOf(a.field.id)-order.indexOf(b.field.id));
     for(const {section,field} of fontList)this.renderField(fonts,section,field);
-    for(const group of CT_SCHEMAS.slice(1)){
-      const d=this.details(root,group.name.replace("Custom Theme - ",""),"");
-      this.lazy(d,()=>this.renderTree(d,group));
+  }
+  renderFontDownloads(parent){
+    // Obsidian 1.15's pop-out settings can hang when Setting.setDesc is
+    // called from an asynchronous callback. Use already loaded cache state
+    // for the initial rows. Explicit downloads report progress via notices.
+    for(const pack of FONT_DOWNLOADS){
+      const cached=pack.files.every(file=>this.plugin.fontFiles?.has(file.file));
+      const row=new Setting(parent).setName(pack.name).setDesc(cached?"Downloaded on this device":"Download for offline use");
+      row.addButton(b=>b.setButtonText(cached?"Verify / download":"Download").onClick(async()=>{
+        b.setDisabled(true);
+        try{await this.plugin.downloadFontPack(pack);new Notice(pack.name+" ready for offline use.");}
+        catch(e){new Notice("Font download failed: "+e.message);}
+        finally{b.setDisabled(false);}
+      }));
     }
   }
   details(parent,title,description){

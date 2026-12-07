@@ -118,6 +118,12 @@ const CustomTheme=ctx.module.exports;
  for(const filename of ["RIDIBatang-subset.woff2","d2coding-ligature-full.woff2","d2coding-ligature-bold-full.woff2","bebas-neue-latin-400-normal.woff2","rampart-one-japanese-400-normal.woff2"])assert.ok(bundled.includes(filename));
  assert.ok(bundled.includes("--font-text: var(--ct-editor-font, var(--vault-text-font))"));
  assert.ok(bundled.includes("font-family: var(--h2-font, var(--vault-text-font)) !important"));
+ // Font download rows must never asynchronously mutate Setting descriptions.
+ const tabSource=vm.runInNewContext("CustomThemeTab.prototype.renderFontDownloads.toString()",ctx);
+ assert.ok(!tabSource.includes("fontPackCached("));
+ assert.ok(!tabSource.includes(".then("));
+ const renderSource=vm.runInNewContext("CustomThemeTab.prototype.render.toString()",ctx);
+ assert.ok(renderSource.includes("this.lazy(fonts"));
  const embedded=plugin.customThemeStyle;
  plugin.onunload();
  assert.equal(embedded.parentNode,null);
