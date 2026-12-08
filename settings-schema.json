@@ -3695,7 +3695,7 @@
         "id": "ct-notion-light-highlight",
         "title": "Highlight",
         "type": "variable-color",
-        "default": "#cde5ef",
+        "default": "#7db7d4",
         "format": "rgb",
         "opacity": false
       },
@@ -3828,8 +3828,24 @@
         "id": "ct-atom-light-sapphire",
         "title": "Palette color 12",
         "type": "variable-color",
-        "default": "#edafab",
+        "default": "#7db7d4",
         "format": "rgb-values",
+        "opacity": false
+      },
+      {
+        "id": "ct-atom-light-highlight",
+        "title": "Highlight",
+        "type": "variable-color",
+        "default": "#7db7d4",
+        "format": "rgb",
+        "opacity": false
+      },
+      {
+        "id": "ct-atom-light-h2",
+        "title": "H2 default color",
+        "type": "variable-color",
+        "default": "#7599bd",
+        "format": "rgb",
         "opacity": false
       },
       {

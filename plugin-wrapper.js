@@ -141,7 +141,9 @@ function themeDefaultColor(field,slug,data,mode){
   if(kind){
     if(kind.startsWith("accent-"))return presetColor(data,slug,"accent")||paletteColor(data,slug,"rosewater");
     if(/^h[1-6]$/.test(kind)){
-      const n=Number(kind[1]),slot=slug.startsWith("notion")?["flamingo","sapphire","teal","yellow","green","maroon"][n-1]:n===2?"sapphire":"text";
+      const n=Number(kind[1]);
+      const explicit=presetColor(data,slug,kind);if(explicit)return explicit;
+      const slot=slug.startsWith("notion")?["flamingo","sapphire","teal","yellow","green","maroon"][n-1]:n===2?"sapphire":"text";
       return paletteColor(data,slug,slot);
     }
     if(kind==="bold"||kind==="italic"||kind==="highlight"){

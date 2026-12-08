@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.4
+
+- Set BNW Light and Pastel Blue Light default highlight to #7db7d4.
+- Set Pastel Blue Light palette color 12 to #7db7d4.
+- Match its default H2 color to Pastel Pink Light (#7599bd).
+
 ## 1.3.3
 
 - Remove external URLs from CSS; load selected missing fonts through the plugin using requestUrl and FontFace.

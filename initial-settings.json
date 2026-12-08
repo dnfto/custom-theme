@@ -168,7 +168,7 @@
   "custom-theme-details@@ct-notion-light-bold": "#7db7d4",
   "custom-theme-details@@ct-notion-light-italic": "#e794a7",
   "custom-theme-details@@ct-notion-light-link": "#7db7d4",
-  "custom-theme-details@@ct-notion-light-highlight": "#cde5ef",
+  "custom-theme-details@@ct-notion-light-highlight": "#7db7d4",
   "custom-theme-details@@ct-notion-light-highlight-active": "#9cc9de",
   "custom-theme-details@@ct-notion-light-accent": "#303030",
   "custom-theme-details@@ct-notion-light-highlight-text": "#383a42",
@@ -183,7 +183,7 @@
   "custom-theme-details@@ct-atom-light-green": "#4ea24c",
   "custom-theme-details@@ct-atom-light-teal": "#00bcb6",
   "custom-theme-details@@ct-atom-light-sky": "#c56783",
-  "custom-theme-details@@ct-atom-light-sapphire": "#edafab",
+  "custom-theme-details@@ct-atom-light-sapphire": "#7db7d4",
   "custom-theme-details@@ct-atom-light-blue": "#a625a4",
   "custom-theme-details@@ct-atom-light-lavender": "#d9b6d8",
   "custom-theme-details@@ct-atom-light-text": "#383a42",
@@ -274,5 +274,7 @@
   "custom-theme-details@@ct-atom-dark-active-code-line": "#25333d",
   "anuppuccin-theme-settings-extended@@ct-bnw-light-points": false,
   "anuppuccin-theme-settings-extended@@ct-bnw-dark-points": false,
-  "custom-theme-details@@ct-auto-webfonts": true
+  "custom-theme-details@@ct-auto-webfonts": true,
+  "custom-theme-details@@ct-atom-light-highlight": "#7db7d4",
+  "custom-theme-details@@ct-atom-light-h2": "#7599bd"
 }

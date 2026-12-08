@@ -7222,7 +7222,7 @@ body.theme-dark.anp-theme-ext-dark.ctp-atom-dark.code-styler .markdown-source-vi
   --ctp-ext-teal: var(--ct-atom-light-slot-10, 0, 188, 182);
   /* 파랑 계열을 핑크 계열로 변경 */
   --ctp-ext-sky: var(--ct-atom-light-slot-11, 197, 103, 131);
-  --ctp-ext-sapphire: var(--ct-atom-light-slot-12, 237, 175, 171);
+  --ctp-ext-sapphire: var(--ct-atom-light-slot-12, 125, 183, 212);
   --ctp-ext-blue: var(--ct-atom-light-slot-13, 166, 37, 164);
   --ctp-ext-lavender: var(--ct-atom-light-slot-14, 217, 182, 216);
   --ctp-ext-text: var(--ct-atom-light-text, 56, 58, 66);
@@ -7589,7 +7589,7 @@ body.theme-light.anp-theme-ext-light.ctp-notion-light.anp-decoration-toggle.ct-i
   --italic-color: var(--ct-notion-light-italic, #e794a7) !important;
 }
 body.theme-light.anp-theme-ext-light.ctp-notion-light.anp-decoration-toggle.ct-highlight-theme-default :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) {
-  --text-highlight-bg: var(--ct-notion-light-highlight, #cde5ef) !important;
+  --text-highlight-bg: var(--ct-notion-light-highlight, #7db7d4) !important;
   --text-highlight-bg-active: var(--ct-notion-light-highlight-active, #9cc9de) !important;
 }
 body.theme-light.anp-theme-ext-light.ctp-notion-light :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) {
@@ -7865,7 +7865,7 @@ body.theme-light.anp-theme-ext-light.ctp-notion-light {
   --ct-bnw-point-bold: var(--ct-notion-light-bold, #7db7d4);
   --ct-bnw-point-italic: var(--ct-notion-light-italic, #e794a7);
   --ct-bnw-point-link: var(--ct-notion-light-link, #7db7d4);
-  --ct-bnw-point-highlight: var(--ct-notion-light-highlight, #cde5ef);
+  --ct-bnw-point-highlight: var(--ct-notion-light-highlight, #7db7d4);
   --ct-bnw-point-highlight-active: var(--ct-notion-light-highlight-active, #9cc9de);
   --ct-bnw-point-highlight-text: var(--ct-notion-light-highlight-text, #383a42);
 }
@@ -7954,3 +7954,10 @@ body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme
   --bold-color: var(--text-normal) !important;
   --italic-color: var(--text-normal) !important;
 }
+
+/* Pastel blue light: explicit default highlight, independently adjustable. */
+body.theme-light.anp-theme-ext-light.ctp-atom-light.anp-decoration-toggle.ct-highlight-theme-default :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .definition-popover) {
+  --text-highlight-bg: var(--ct-atom-light-highlight, #7db7d4) !important;
+}
+
+body.theme-light.anp-theme-ext-light.ctp-atom-light.anp-header-color-toggle.ct-h2-theme-default :is(.app-container, .print) { --h2-color: var(--ct-atom-light-h2, #7599bd); }
