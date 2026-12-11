@@ -3,7 +3,7 @@
  * No YAML parser, color library, third-party settings framework, stylesheet
  * scanner, or runtime dependency on another community plugin.
  */
-const { Plugin, PluginSettingTab, Setting, Notice, Modal, requestUrl } = require("obsidian");
+const { Plugin, PluginSettingTab, Setting, Notice, Modal, requestUrl, Platform } = require("obsidian");
 const FIXED_CLASSES = ["ctp-rosepine-light", "ctp-frappe", "anp-theme-ext-light", "anp-theme-ext-dark", "css-settings-manager"];
 const LEGACY_ID = "obsidian-style-settings";
 const BUNDLED_SNIPPETS = ["code-block", "dataview", "fonts", "presentation", "table", "theme"];
@@ -14,6 +14,14 @@ const PALETTES = {
   [LIGHT_KEY]: ["ctp-luminescence-light","ctp-notion-light","ctp-atom-light"],
   [DARK_KEY]: ["ctp-notion-dark","ctp-atom-dark"]
 };
+const MOBILE_KEYS = {
+  [LIGHT_KEY]: "anuppuccin-theme-settings-extended@@ct-mobile-light-theme",
+  [DARK_KEY]: "anuppuccin-theme-settings-extended@@ct-mobile-dark-theme"
+};
+function effectiveTheme(data,key,mobile=!!Platform?.isMobile){
+  const override=data[MOBILE_KEYS[key]];
+  return mobile&&PALETTES[key].includes(override)?override:data[key]||CT_INITIAL_SETTINGS[key];
+}
 // Existing named slots remain compatible internally. Free colors use semantic
 // choice tokens, not names such as "flamingo" or "sapphire".
 const COLOR_CHOICES = {
@@ -124,7 +132,7 @@ function colorContext(field,mode,data){
   if(individual)return individual[1];
   const preferred=mode||(field.id==="anuppuccin-light-theme-accents"?"light":field.id==="anuppuccin-theme-accents"?"dark":document.body.classList.contains("theme-dark")?"dark":"light");
   const key=preferred==="dark"?DARK_KEY:LIGHT_KEY;
-  return String(data[key]||CT_INITIAL_SETTINGS[key]).replace(/^ctp-/,"");
+  return String(effectiveTheme(data,key)).replace(/^ctp-/,"");
 }
 function paletteColor(data,slug,slot,fixed=false){
   const details="custom-theme-details@@ct-"+slug+"-"+slot;
@@ -177,7 +185,8 @@ function fieldColor(field,slug,data,section,mode){
 function desiredClasses(data) {
   const result=new Set(FIXED_CLASSES);
   for(const [key,{field}] of SCHEMA_MAP) {
-    const value=data[key]??field.default;
+    if(Object.values(MOBILE_KEYS).includes(key))continue;
+    const value=PALETTES[key]?effectiveTheme(data,key):data[key]??field.default;
     if(field.type==="class-toggle" && value===true && safeClass(field.id)) result.add(field.id);
     if(COLOR_CHOICES[field.id]&&customColor(value))result.add("ct-color-custom-"+COLOR_CHOICES[field.id]);
     if(field.type==="class-select" && safeClass(value) && (value===field.default||optionList(field).some(o=>o.value===value))) result.add(value);
@@ -359,7 +368,7 @@ class CustomThemeTab extends PluginSettingTab {
     const row=new Setting(parent).setName(f.title||f.id);
     if(f.description)row.setDesc(String(f.description));
     let component, refresh=()=>{};
-    const update=v=>{manager.setSetting(section,f.id,v);if(f.id==="catppuccin-theme-extended"||f.id==="catppuccin-theme-dark-extended")for(const refresh of this.colorRefreshers||[])refresh();};
+    const update=v=>{manager.setSetting(section,f.id,v);if(f.id==="catppuccin-theme-extended"||f.id==="catppuccin-theme-dark-extended"||f.id==="ct-mobile-light-theme"||f.id==="ct-mobile-dark-theme")for(const refresh of this.colorRefreshers||[])refresh();};
     if(f.type==="class-toggle"){
       row.addToggle(c=>{component=c;c.setValue(!!value()).onChange(update);});refresh=()=>component.setValue(!!value());
     }else if(["class-select","variable-select"].includes(f.type)){

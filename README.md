@@ -16,6 +16,8 @@ Go to **Settings → Custom Theme** to select a light and a dark preset. Obsidia
 
 For consistent results, select the Default appearance theme and disable other theme-specific snippets that overlap with this plugin. Custom Theme does not enable or disable other plugins or change your selected appearance theme on your behalf.
 
+Mobile light and dark presets can be selected independently; choose Same as desktop to share the desktop preset.
+
 ## Customization
 
 - Separate fonts for the main text, interface, code, reading/source/live preview, and H1–H6. Choose a font preset or enter a custom CSS font-family list.

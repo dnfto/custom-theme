@@ -7363,10 +7363,10 @@ body.theme-light.anp-theme-ext-light.ctp-luminescence-light .app-container {
   --ctp-ext-surface2: var(--ct-notion-light-surface2, 205, 205, 205);
   --ctp-ext-surface1: var(--ct-notion-light-surface1, 224, 224, 224);
   --ctp-ext-surface0: var(--ct-notion-light-surface0, 239, 239, 239);
-  --ctp-ext-base: var(--ct-notion-light-base, 235, 235, 235);
+  --ctp-ext-base: var(--ct-notion-light-base, 240, 240, 240);
   --ctp-ext-mantle: var(--ct-notion-light-mantle, 248, 248, 248);
   --ctp-ext-crust: var(--ct-notion-light-crust, 236, 236, 236);
-  --notion-frame-lightness: 26%;
+  --notion-frame-lightness: 27%;
   --color-accent-hsl: 0, 0%, 19%;
   --accent-h: 0;
   --accent-s: 0%;
@@ -7402,7 +7402,7 @@ body.theme-light.anp-theme-ext-light.ctp-luminescence-light .app-container {
   --ctp-ext-surface2: var(--ct-notion-dark-surface2, 85, 85, 85);
   --ctp-ext-surface1: var(--ct-notion-dark-surface1, 65, 65, 65);
   --ctp-ext-surface0: var(--ct-notion-dark-surface0, 48, 48, 48);
-  --ctp-ext-base: var(--ct-notion-dark-base, 28, 28, 28);
+  --ctp-ext-base: var(--ct-notion-dark-base, 37, 37, 37);
   --ctp-ext-mantle: var(--ct-notion-dark-mantle, 19, 19, 19);
   --ctp-ext-crust: var(--ct-notion-dark-crust, 12, 12, 12);
   --notion-frame-lightness: 27%;
@@ -7499,7 +7499,7 @@ body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme
 body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark) {
   /* Both charcoal frames need light icons, independent of page text. */
   --colorful-icon-color: #f2f2f2 !important;
-  --colorful-icon-color-alt: #c7c7c7 !important;
+  --colorful-icon-color-alt: #dedede !important;
   --link-color: var(--text-accent);
   --link-color-hover: var(--text-normal);
   --link-external-color: var(--text-accent);
@@ -7574,9 +7574,9 @@ body.theme-light.anp-theme-ext-light.ctp-luminescence-light {
 }
 
 body.theme-light.anp-theme-ext-light.ctp-notion-light {
-  --anp-colorful-frame-color: var(--ct-notion-light-frame, 66, 66, 66) !important;
-  --anp-colorful-frame-color-hsl: var(--ct-notion-light-frame-hsl, 0.00000, 0.00000%, 25.88235%) !important;
-  --colorful-theme-color: var(--ct-notion-light-frame, 66, 66, 66);
+  --anp-colorful-frame-color: var(--ct-notion-light-frame, 70, 70, 70) !important;
+  --anp-colorful-frame-color-hsl: var(--ct-notion-light-frame-hsl, 0.00000, 0.00000%, 27.45098%) !important;
+  --colorful-theme-color: var(--ct-notion-light-frame, 70, 70, 70);
   --colorful-frame-color: rgba(var(--anp-colorful-frame-color), var(--anp-colorful-frame-opacity, 1)) !important;
   --vault-h1-background: var(--ct-notion-light-h1-bg, #d5d5d5);
   --vault-table-heading-background: var(--ct-notion-light-table-bg, #ebebeb);
@@ -7961,3 +7961,13 @@ body.theme-light.anp-theme-ext-light.ctp-atom-light.anp-decoration-toggle.ct-hig
 }
 
 body.theme-light.anp-theme-ext-light.ctp-atom-light.anp-header-color-toggle.ct-h2-theme-default :is(.app-container, .print) { --h2-color: var(--ct-atom-light-h2, #7599bd); }
+
+/* BNW frame: selected note titles match note text, inactive titles and ribbon icons share one gray. */
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark).anp-colorful-frame .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--text-normal) !important;
+}
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark).anp-colorful-frame .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark).anp-colorful-frame .workspace-ribbon .clickable-icon,
+body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark).anp-colorful-frame .sidebar-toggle-button .clickable-icon {
+  color: var(--colorful-icon-color-alt) !important;
+}

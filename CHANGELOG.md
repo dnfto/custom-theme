@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+
+- Add separate mobile light and dark theme selections with a shared desktop fallback.
+- Unify BNW frame colors and brighten inactive tab titles and ribbon icons.
+- Match active tab titles to the main text color.
+- Refine BNW note backgrounds to #f0f0f0 (light) and #252525 (dark).
+
 ## 1.3.4
 
 - Set BNW Light and Pastel Blue Light default highlight to #7db7d4.
