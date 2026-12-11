@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1
+
+- Match Pastel Blue Light and Dark frame defaults to #a4cbde.
+- Match titlebar and lower split tab strips to the frame in all presets.
+- Match Pastel Pink and Pastel Blue ribbon edges to the frame.
+
 ## 1.4.0
 
 - Add separate mobile light and dark theme selections with a shared desktop fallback.

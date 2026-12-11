@@ -7602,9 +7602,9 @@ body.theme-light.anp-theme-ext-light.ctp-notion-light :is(.markdown-preview-view
 }
 
 body.theme-light.anp-theme-ext-light.ctp-atom-light {
-  --anp-colorful-frame-color: var(--ct-atom-light-frame, 225, 245, 251) !important;
-  --anp-colorful-frame-color-hsl: var(--ct-atom-light-frame-hsl, 193.84615, 76.47059%, 93.33333%) !important;
-  --colorful-theme-color: var(--ct-atom-light-frame, 225, 245, 251);
+  --anp-colorful-frame-color: var(--ct-atom-light-frame, 164, 203, 222) !important;
+  --anp-colorful-frame-color-hsl: var(--ct-atom-light-frame-hsl, 199.65517, 46.77419%, 75.68627%) !important;
+  --colorful-theme-color: var(--ct-atom-light-frame, 164, 203, 222);
   --colorful-frame-color: rgba(var(--anp-colorful-frame-color), var(--anp-colorful-frame-opacity, 1)) !important;
   --vault-h1-background: var(--ct-atom-light-h1-bg, rgba(173,207,217,0.4));
   --vault-table-heading-background: var(--ct-atom-light-table-bg, #dcebf5);
@@ -7970,4 +7970,32 @@ body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme
 body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark).anp-colorful-frame .workspace-ribbon .clickable-icon,
 body:is(.theme-light.anp-theme-ext-light.ctp-notion-light, .theme-dark.anp-theme-ext-dark.ctp-notion-dark).anp-colorful-frame .sidebar-toggle-button .clickable-icon {
   color: var(--colorful-icon-color-alt) !important;
+}
+
+/* All five presets: lower split tab strips use the same frame as top tab strips. */
+body:is(.theme-light.anp-theme-ext-light, .theme-dark.anp-theme-ext-dark).anp-colorful-frame .mod-root .workspace-tabs:not(.mod-top) > .workspace-tab-header-container {
+  --tab-container-background: var(--colorful-frame-color) !important;
+  --icon-color: var(--colorful-icon-color-alt);
+  --icon-color-hover: var(--colorful-icon-color);
+  background-color: var(--colorful-frame-color) !important;
+}
+
+/* The frame color must be a complete CSS color, not a raw RGB triplet. */
+body:is(.theme-light.anp-theme-ext-light, .theme-dark.anp-theme-ext-dark).anp-colorful-frame {
+  --titlebar-background: var(--colorful-frame-color) !important;
+  --titlebar-background-focused: var(--colorful-frame-color) !important;
+  --titlebar-border-color: var(--colorful-frame-color) !important;
+}
+body:is(.theme-light.anp-theme-ext-light, .theme-dark.anp-theme-ext-dark).anp-colorful-frame :is(.titlebar, .titlebar-button-container) {
+  background-color: var(--colorful-frame-color) !important;
+}
+/* Obsidian's newer mod-primary ribbon also has a cap above its icons.
+ * Match just the ribbon and its edges to the frame, not the sidebar panels. */
+body:is(.theme-light.anp-theme-ext-light.ctp-luminescence-light, .theme-light.anp-theme-ext-light.ctp-atom-light, .theme-dark.anp-theme-ext-dark.ctp-atom-dark).anp-colorful-frame .workspace-ribbon,
+body:is(.theme-light.anp-theme-ext-light.ctp-luminescence-light, .theme-light.anp-theme-ext-light.ctp-atom-light, .theme-dark.anp-theme-ext-dark.ctp-atom-dark).anp-colorful-frame .workspace-ribbon::before {
+  background-color: var(--colorful-frame-color) !important;
+  border-color: var(--colorful-frame-color) !important;
+  --tab-outline-color: var(--colorful-frame-color) !important;
+  --divider-color: var(--colorful-frame-color) !important;
+  box-shadow: none !important;
 }
